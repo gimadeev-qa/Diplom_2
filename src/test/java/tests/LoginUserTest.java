@@ -8,7 +8,7 @@ import org.junit.Before;
 import org.junit.Test;
 
 import static data.ExpectedResponses.LOGIN_INCORRECT;
-import static data.ExpectedResponses.UNAUTHORIZED;
+import static org.apache.http.HttpStatus.SC_UNAUTHORIZED;
 import static data.UserData.newUser;
 import static steps.ResponseSteps.checkError;
 import static steps.ResponseSteps.checkLogin;
@@ -47,7 +47,7 @@ public class LoginUserTest extends BaseApiTest {
     public void wrongEmailIsRejected() {
         credentials.setEmail("wrong_" + user.getEmail());
 
-        checkError(loginUser(credentials), UNAUTHORIZED, LOGIN_INCORRECT);
+        checkError(loginUser(credentials), SC_UNAUTHORIZED, LOGIN_INCORRECT);
     }
 
     @Test
@@ -58,7 +58,7 @@ public class LoginUserTest extends BaseApiTest {
     public void wrongPasswordIsRejected() {
         credentials.setPassword(user.getPassword() + "_wrong");
 
-        checkError(loginUser(credentials), UNAUTHORIZED, LOGIN_INCORRECT);
+        checkError(loginUser(credentials), SC_UNAUTHORIZED, LOGIN_INCORRECT);
     }
 
     @Test
@@ -70,6 +70,6 @@ public class LoginUserTest extends BaseApiTest {
         UserModel unknown = newUser();
         UserCredentialsModel unknownCredentials = new UserCredentialsModel(unknown.getEmail(), unknown.getPassword());
 
-        checkError(loginUser(unknownCredentials), UNAUTHORIZED, LOGIN_INCORRECT);
+        checkError(loginUser(unknownCredentials), SC_UNAUTHORIZED, LOGIN_INCORRECT);
     }
 }

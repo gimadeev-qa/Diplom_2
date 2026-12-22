@@ -4,7 +4,8 @@ import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import model.UserModel;
 
-import static data.ExpectedResponses.ACCEPTED;
+import static org.apache.http.HttpStatus.SC_ACCEPTED;
+import static org.apache.http.HttpStatus.SC_OK;
 import static org.hamcrest.Matchers.*;
 
 public final class ResponseSteps {
@@ -25,7 +26,7 @@ public final class ResponseSteps {
     public static void checkUserCreated(Response response, UserModel user) {
         response.then()
                 .log().ifValidationFails()
-                .statusCode(200)
+                .statusCode(SC_OK)
                 .body("success", equalTo(true))
                 .body("user.email", equalTo(user.getEmail().toLowerCase()))
                 .body("user.name", equalTo(user.getName()))
@@ -37,7 +38,7 @@ public final class ResponseSteps {
     public static String checkLogin(Response response, String email) {
         response.then()
                 .log().ifValidationFails()
-                .statusCode(200)
+                .statusCode(SC_OK)
                 .body("success", equalTo(true))
                 .body("user.email", equalTo(email.toLowerCase()))
                 .body("accessToken", startsWith("Bearer "))
@@ -50,7 +51,7 @@ public final class ResponseSteps {
     public static void checkOrderCreated(Response response) {
         response.then()
                 .log().ifValidationFails()
-                .statusCode(200)
+                .statusCode(SC_OK)
                 .body("success", equalTo(true))
                 .body("name", notNullValue())
                 .body("order.number", instanceOf(Integer.class))
@@ -61,7 +62,7 @@ public final class ResponseSteps {
     public static void checkDeleted(Response response) {
         response.then()
                 .log().ifValidationFails()
-                .statusCode(ACCEPTED)
+                .statusCode(SC_ACCEPTED)
                 .body("success", equalTo(true));
     }
 }

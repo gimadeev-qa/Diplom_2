@@ -10,6 +10,7 @@ import static data.UserData.newUser;
 import static steps.ResponseSteps.checkError;
 import static steps.ResponseSteps.checkUserCreated;
 import static steps.UserSteps.createUser;
+import static org.apache.http.HttpStatus.SC_FORBIDDEN;
 
 @Epic("Stellar Burgers: API")
 @Feature("Создание пользователя")
@@ -36,7 +37,7 @@ public class CreateUserTest extends BaseApiTest {
         UserModel user = newUser();
         data.prepareUser(user);
 
-        checkError(createUser(user), FORBIDDEN, DUPLICATE_USER);
+        checkError(createUser(user), SC_FORBIDDEN, DUPLICATE_USER);
     }
 
     @Test
@@ -48,7 +49,7 @@ public class CreateUserTest extends BaseApiTest {
         UserModel user = newUser();
         user.setEmail(null);
 
-        checkError(createUser(user), FORBIDDEN, CREATE_MISSING);
+        checkError(createUser(user), SC_FORBIDDEN, CREATE_MISSING);
     }
 
     @Test
@@ -60,7 +61,7 @@ public class CreateUserTest extends BaseApiTest {
         UserModel user = newUser();
         user.setPassword(null);
 
-        checkError(createUser(user), FORBIDDEN, CREATE_MISSING);
+        checkError(createUser(user), SC_FORBIDDEN, CREATE_MISSING);
     }
 
     @Test
@@ -72,6 +73,6 @@ public class CreateUserTest extends BaseApiTest {
         UserModel user = newUser();
         user.setName(null);
 
-        checkError(createUser(user), FORBIDDEN, CREATE_MISSING);
+        checkError(createUser(user), SC_FORBIDDEN, CREATE_MISSING);
     }
 }

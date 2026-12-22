@@ -10,6 +10,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static data.ExpectedResponses.*;
+import static org.apache.http.HttpStatus.SC_OK;
+import static org.apache.http.HttpStatus.SC_UNAUTHORIZED;
 import static steps.ResponseSteps.*;
 import static steps.UserSteps.*;
 
@@ -48,7 +50,7 @@ public class TestDataFixture {
     private void cleanupUser(UserModel user) {
         UserCredentialsModel credentials = new UserCredentialsModel(user.getEmail(), user.getPassword());
         Response response = loginUser(credentials);
-        if (response.statusCode() != OK) {
+        if (response.statusCode() != SC_OK) {
             return;
         }
         String token = checkLogin(response, user.getEmail());
@@ -58,6 +60,6 @@ public class TestDataFixture {
 
     @Step("Проверить, что пользователь удалился: повторный вход невозможен (HTTP 401)")
     private void checkUserDeleted(UserCredentialsModel credentials) {
-        checkError(loginUser(credentials), UNAUTHORIZED, LOGIN_INCORRECT);
+        checkError(loginUser(credentials), SC_UNAUTHORIZED, LOGIN_INCORRECT);
     }
 }

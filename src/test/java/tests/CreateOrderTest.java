@@ -7,7 +7,7 @@ import org.junit.Test;
 
 import java.util.Collections;
 
-import static data.ExpectedResponses.BAD_REQUEST;
+import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
 import static data.ExpectedResponses.INGREDIENTS_MISSING;
 import static data.OrderData.INVALID_INGREDIENT_HASH;
 import static data.OrderData.VALID_INGREDIENTS;
@@ -50,7 +50,7 @@ public class CreateOrderTest extends BaseApiTest {
         String token = data.prepareUser(newUser());
         OrderModel order = new OrderModel(Collections.emptyList());
 
-        checkError(createOrder(order, token), BAD_REQUEST, INGREDIENTS_MISSING);
+        checkError(createOrder(order, token), SC_BAD_REQUEST, INGREDIENTS_MISSING);
     }
 
     @Test
@@ -64,6 +64,6 @@ public class CreateOrderTest extends BaseApiTest {
 
         createOrder(order, token).then()
                 .log().ifValidationFails()
-                .statusCode(BAD_REQUEST);
+                .statusCode(SC_BAD_REQUEST);
     }
 }
